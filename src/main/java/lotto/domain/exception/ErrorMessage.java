@@ -11,6 +11,7 @@ public final class ErrorMessage {
     private static final String DUPLICATE_WINNING_NUMBER = "당첨 번호에 중복된 숫자가 있습니다.";
     private static final String INVALID_NUMBER_RANGE = "번호는 %d부터 %d 사이여야 합니다.";
     private static final String DUPLICATE_BONUS_NUMBER = "보너스 번호는 당첨 번호와 중복될 수 없습니다.";
+    private static final String INVALID_NUMBER_FORMAT = "%s는 숫자 형식에 맞지 않습니다.";
 
     public static IllegalArgumentException invalidPurchaseAmount() {
         return createException(String.format(INVALID_PURCHASE_AMOUNT, LottoConstants.LOTTO_PRICE));
@@ -34,6 +35,10 @@ public final class ErrorMessage {
 
     public static IllegalArgumentException duplicateBonusNumber() {
         return createException(DUPLICATE_BONUS_NUMBER);
+    }
+
+    public static IllegalArgumentException invalidNumberFormat(String input) {
+        return createException(String.format(INVALID_NUMBER_FORMAT, input));
     }
 
     private static IllegalArgumentException createException(String message) {
