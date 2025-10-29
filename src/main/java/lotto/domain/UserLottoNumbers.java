@@ -21,9 +21,7 @@ public class UserLottoNumbers {
     }
 
     public int countMatch(Lotto lotto) {
-        return (int) numbers.stream()
-                .filter(lotto::contains)
-                .count();
+        return (int) numbers.stream().filter(lotto::contains).count();
     }
 
     private void validate(List<Integer> numbers) {
@@ -46,7 +44,7 @@ public class UserLottoNumbers {
 
     private void validateRange(List<Integer> numbers) {
         boolean hasInvalidNumber = numbers.stream()
-                        .anyMatch(number -> number < LottoConstants.MIN_NUMBER || number > LottoConstants.MAX_NUMBER);
+                .anyMatch(number -> number < LottoConstants.MIN_NUMBER || number > LottoConstants.MAX_NUMBER);
 
         if (hasInvalidNumber) {
             throw ErrorMessage.invalidNumberRange();
