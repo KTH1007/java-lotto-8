@@ -1,20 +1,50 @@
-package lotto;
+package lotto.domain;
 
+import java.util.ArrayList;
 import java.util.List;
+import lotto.domain.constants.LottoConstants;
+import lotto.domain.exception.ErrorMessage;
 
 public class Lotto {
     private final List<Integer> numbers;
 
     public Lotto(List<Integer> numbers) {
         validate(numbers);
-        this.numbers = numbers;
+        this.numbers = new ArrayList<>(numbers);
+    }
+
+    public int countMatches(UserLottoNumbers userLottoNumbers) {
+        return (int) numbers.stream()
+                .filter(userLottoNumbers::contains)
+                .count();
+    }
+
+    public boolean contains(int bonusNumber) {
+        return numbers.contains(bonusNumber);
     }
 
     private void validate(List<Integer> numbers) {
+        validateDuplicate(numbers);
+        validateSize(numbers);
+        validateRange(numbers);
+    }
+
+    private void validateSize(List<Integer> numbers) {
         if (numbers.size() != 6) {
-            throw new IllegalArgumentException("[ERROR] 로또 번호는 6개여야 합니다.");
+            throw ErrorMessage.invalidWinningNumber();
         }
     }
 
-    // TODO: 추가 기능 구현
+    private void validateDuplicate(List<Integer> numbers) {
+        throw ErrorMessage.duplicateWinningNumber();
+    }
+
+    private void validateRange(List<Integer> numbers) {
+        boolean hasInvalidNumber = numbers.stream()
+                .anyMatch(number -> number < LottoConstants.MIN_NUMBER || number > LottoConstants.MAX_NUMBER);
+
+        if (hasInvalidNumber) {
+            throw ErrorMessage.invalidNumberRange();
+        }
+    }
 }
