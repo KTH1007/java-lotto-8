@@ -1,4 +1,4 @@
-package lotto.domain.parser;
+package lotto.domain.util;
 
 import java.util.Arrays;
 import java.util.List;
