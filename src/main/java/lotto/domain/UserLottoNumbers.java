@@ -27,9 +27,9 @@ public class UserLottoNumbers {
     }
 
     private void validate(List<Integer> numbers) {
-        validateDuplicate();
-        validateSize();
-        validateRange();
+        validateDuplicate(numbers);
+        validateSize(numbers);
+        validateRange(numbers);
     }
 
     private void validateDuplicate(List<Integer> numbers) {
