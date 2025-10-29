@@ -5,7 +5,7 @@ import java.util.HashSet;
 import java.util.List;
 import lotto.domain.constants.LottoConstants;
 import lotto.domain.exception.ErrorMessage;
-import lotto.domain.parser.LottoInputParser;
+import lotto.domain.util.LottoInputParser;
 
 public class UserLottoNumbers {
     private final List<Integer> numbers;
@@ -20,8 +20,8 @@ public class UserLottoNumbers {
         return new UserLottoNumbers(parseNumbers);
     }
 
-    public int countMatch(Lotto lotto) {
-        return (int) numbers.stream().filter(lotto::contains).count();
+    public boolean contains(int number) {
+        return numbers.contains(number);
     }
 
     private void validate(List<Integer> numbers) {
