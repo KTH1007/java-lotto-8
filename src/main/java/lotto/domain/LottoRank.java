@@ -1,6 +1,7 @@
 package lotto.domain;
 
 import java.util.Arrays;
+import java.util.List;
 
 public enum LottoRank {
     FIRST(6, false, 2_000_000_000, "6개 일치"),
@@ -15,8 +16,8 @@ public enum LottoRank {
     private final long prize;
     private final String description;
 
-    public String getFormattedPrize() {
-        return String.format("%,d", prize);
+    public static List<LottoRank> getDisplayOrder() {
+        return List.of(FIFTH, FOURTH, THIRD, SECOND, FIRST);
     }
 
     public long getPrize() {
