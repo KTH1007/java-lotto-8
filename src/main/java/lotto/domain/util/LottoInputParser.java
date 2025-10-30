@@ -15,7 +15,7 @@ public final class LottoInputParser {
                 .toList();
     }
 
-    private static Integer parseToNumber(String numberString) {
+    public static Integer parseToNumber(String numberString) {
         try {
             return Integer.parseInt(numberString);
         } catch (NumberFormatException e) {
