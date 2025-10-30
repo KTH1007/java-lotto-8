@@ -11,7 +11,8 @@ public class BonusNumber {
     }
 
     public static BonusNumber from(String input, UserLottoNumbers userLottoNumbers) {
-        int bonusNumber = parseAndValidate(input);
+        int bonusNumber = parseToNumber(input);
+        validateRange(bonusNumber);
         validateDuplicate(bonusNumber, userLottoNumbers);
         return new BonusNumber(bonusNumber);
     }
@@ -20,11 +21,9 @@ public class BonusNumber {
         return lotto.contains(bonusNumber);
     }
 
-    private static int parseAndValidate(String input) {
+    private static int parseToNumber(String input) {
         try {
-            int bonusNumber = Integer.parseInt(input.trim());
-            validateRange(bonusNumber);
-            return bonusNumber;
+            return Integer.parseInt(input.trim());
         } catch (NumberFormatException e) {
             throw ErrorMessage.invalidNumberFormat(input);
         }
