@@ -1,6 +1,7 @@
 package lotto.domain;
 
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
 import lotto.domain.constants.LottoConstants;
 import lotto.domain.exception.ErrorMessage;
@@ -36,7 +37,9 @@ public class Lotto {
     }
 
     private void validateDuplicate(List<Integer> numbers) {
-        throw ErrorMessage.duplicateWinningNumber();
+        if (numbers.size() != new HashSet<>(numbers).size()) {
+            throw ErrorMessage.duplicateWinningNumber();
+        }
     }
 
     private void validateRange(List<Integer> numbers) {
