@@ -19,7 +19,7 @@ public final class LottoInputParser {
         try {
             return Integer.parseInt(numberString);
         } catch (NumberFormatException e) {
-            throw ErrorMessage.invalidNumberRange();
+            throw ErrorMessage.invalidNumberFormat(numberString);
         }
     }
 }
