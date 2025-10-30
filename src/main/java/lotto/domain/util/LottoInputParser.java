@@ -11,11 +11,11 @@ public final class LottoInputParser {
     public static List<Integer> parseNumbers(String input) {
         return Arrays.stream(input.split(DELIMITER))
                 .map(String::trim)
-                .map(LottoInputParser::parseToInteger)
+                .map(LottoInputParser::parseToNumber)
                 .toList();
     }
 
-    private static Integer parseToInteger(String numberString) {
+    private static Integer parseToNumber(String numberString) {
         try {
             return Integer.parseInt(numberString);
         } catch (NumberFormatException e) {
