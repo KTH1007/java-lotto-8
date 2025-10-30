@@ -24,6 +24,10 @@ public class Lotto {
         return numbers.contains(bonusNumber);
     }
 
+    public List<Integer> getNumbers() {
+        return List.copyOf(numbers);
+    }
+
     private void validate(List<Integer> numbers) {
         validateDuplicate(numbers);
         validateSize(numbers);
