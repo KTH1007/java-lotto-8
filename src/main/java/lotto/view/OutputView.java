@@ -14,7 +14,7 @@ public final class OutputView {
     private static final String WINNING_STATS_HEADER = "당첨 통계";
     private static final String WINNING_STATS_DIVIDER = "---";
     private static final String PROFIT_RATE_MESSAGE = "총 수익률은 %.1f%%입니다.";
-    private static final String WINNING_RESULT_FORMAT = "%s ( %,d원 ) - %d개";
+    private static final String WINNING_RESULT_FORMAT = "%s (%,d원) - %d개";
 
 
     public static void printPurchaseAmountInputMessage() {
