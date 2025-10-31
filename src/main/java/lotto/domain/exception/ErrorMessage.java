@@ -3,7 +3,7 @@ package lotto.domain.exception;
 import lotto.domain.constants.LottoConstants;
 
 public final class ErrorMessage {
-    private static final String ERROR_MESSAGE_PREFIX = "[ERROR]";
+    private static final String ERROR_MESSAGE_PREFIX = "[ERROR] ";
 
     private static final String INVALID_PURCHASE_AMOUNT = "구입 금액은 %d 단위로 입력해야 합니다.";
     private static final String NEGATIVE_PURCHASE_AMOUNT = "구입 금액은 0원보다 커야 합니다. 입력된 금액: %d원";
