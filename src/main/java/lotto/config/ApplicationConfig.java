@@ -8,12 +8,15 @@ public class ApplicationConfig {
 
     private final LottoService lottoService = new LottoService();
 
+    public LottoService lottoService() {
+        return lottoService;
+    }
 
     public InputHandler inputHandler() {
-        return new InputHandler(lottoService);
+        return new InputHandler(lottoService());
     }
 
     public LottoController lottoController() {
-        return new LottoController(lottoService, inputHandler());
+        return new LottoController(lottoService(), inputHandler());
     }
 }
