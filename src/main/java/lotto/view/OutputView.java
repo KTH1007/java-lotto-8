@@ -1,9 +1,7 @@
 package lotto.view;
 
 import java.util.List;
-import java.util.Map;
 import lotto.domain.Lotto;
-import lotto.domain.LottoRank;
 import lotto.domain.LottoStatistics;
 import lotto.domain.dto.StatisticEntry;
 
@@ -67,5 +65,9 @@ public final class OutputView {
 
     public static void println() {
         System.out.println();
+    }
+
+    public static void printErrorMessage(String message) {
+        System.out.println(message);
     }
 }

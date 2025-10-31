@@ -27,7 +27,7 @@ public class LottoController {
     }
 
     private void showResults(List<Lotto> lottoList, UserLottoNumbers userLotto, BonusNumber bonusNumber,
-                           int purchaseAmount) {
+                             int purchaseAmount) {
         OutputView.printWinningStatsMessage();
         LottoStatistics statistics = lottoService.calculateWinningStatistics(lottoList, userLotto,
                 bonusNumber);
@@ -39,17 +39,29 @@ public class LottoController {
     }
 
     private BonusNumber getBonusNumber(UserLottoNumbers userLotto) {
-        OutputView.printBonusNumberInputMessage();
-        String input = InputView.readLine();
-        OutputView.println();
-        return lottoService.createBonusNumber(input, userLotto);
+        while (true) {
+            try {
+                OutputView.printBonusNumberInputMessage();
+                String input = InputView.readLine();
+                OutputView.println();
+                return lottoService.createBonusNumber(input, userLotto);
+            } catch (IllegalArgumentException e) {
+                OutputView.printErrorMessage(e.getMessage());
+            }
+        }
     }
 
     private UserLottoNumbers getUserLottoNumbers() {
-        OutputView.printWinningNumberInputMessage();
-        String input = InputView.readLine();
-        OutputView.println();
-        return lottoService.createUserLotto(input);
+        while (true) {
+            try {
+                OutputView.printWinningNumberInputMessage();
+                String input = InputView.readLine();
+                OutputView.println();
+                return lottoService.createUserLotto(input);
+            } catch (IllegalArgumentException e) {
+                OutputView.printErrorMessage(e.getMessage());
+            }
+        }
     }
 
     private List<Lotto> purchaseLottos(int purchaseAmount) {
@@ -62,9 +74,17 @@ public class LottoController {
     }
 
     private int getPurchaseAmount() {
-        OutputView.printPurchaseAmountInputMessage();
-        String input = InputView.readLine();
-        OutputView.println();
-        return LottoInputParser.parseNumber(input);
+        while (true) {
+            try {
+                OutputView.printPurchaseAmountInputMessage();
+                String input = InputView.readLine();
+                OutputView.println();
+                int amount = LottoInputParser.parseNumber(input);
+                lottoService.getQuantity(amount);
+                return amount;
+            } catch (IllegalArgumentException e) {
+                OutputView.printErrorMessage(e.getMessage());
+            }
+        }
     }
 }
