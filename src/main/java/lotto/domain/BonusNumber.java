@@ -2,6 +2,7 @@ package lotto.domain;
 
 import lotto.domain.constants.LottoConstants;
 import lotto.domain.exception.ErrorMessage;
+import lotto.domain.util.LottoInputParser;
 
 public class BonusNumber {
     private final int bonusNumber;
@@ -11,7 +12,7 @@ public class BonusNumber {
     }
 
     public static BonusNumber from(String input, UserLottoNumbers userLottoNumbers) {
-        int bonusNumber = parseToNumber(input);
+        int bonusNumber = LottoInputParser.parseNumber(input);
         validateRange(bonusNumber);
         validateDuplicate(bonusNumber, userLottoNumbers);
         return new BonusNumber(bonusNumber);
@@ -19,14 +20,6 @@ public class BonusNumber {
 
     public boolean matches(Lotto lotto) {
         return lotto.contains(bonusNumber);
-    }
-
-    private static int parseToNumber(String input) {
-        try {
-            return Integer.parseInt(input.trim());
-        } catch (NumberFormatException e) {
-            throw ErrorMessage.invalidNumberFormat(input);
-        }
     }
 
     private static void validateRange(int bonusNumber) {
