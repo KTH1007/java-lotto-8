@@ -1,6 +1,7 @@
 package lotto.domain.util;
 
 import camp.nextstep.edu.missionutils.Randoms;
+import java.util.ArrayList;
 import java.util.List;
 import lotto.domain.constants.LottoConstants;
 
@@ -14,7 +15,8 @@ public final class LottoNumberGenerator {
     }
 
     private static List<Integer> sortLottoNumbers(List<Integer> lottoNumbers) {
-        lottoNumbers.sort((o1, o2) -> o1 - o2);
-        return lottoNumbers;
+        List<Integer> sortedList = new ArrayList<>(lottoNumbers);
+        sortedList.sort((o1, o2) -> o1 - o2);
+        return sortedList;
     }
 }
